@@ -4,3 +4,4 @@ export { FoodProductGrid } from './FoodCards';
 export { FoodProductView } from './FoodProduct';
 export { FoodCategoryHead, renderFoodSection } from './FoodSections';
 export { foodThemeCss as css } from './foodCss';
+export { keuzeNaam } from './foodKit';

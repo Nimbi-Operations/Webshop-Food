@@ -37,7 +37,7 @@ function FoodCard({ p, i, go, onPick, root, money, theme }) {
       <div className="shop-food-card-media">
         {img && <img src={sizedSrc(img, 640)} srcSet={srcSetOf(img, 1280)} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 320px" alt={productAlt(p)} width="600" height="600" loading="lazy" decoding="async" />}
         {st === 'out' ? <span className="shop-food-tag shop-food-tag--out">{tNL("Uitverkocht")}</span>
-          : sale ? <span className="shop-food-tag shop-food-tag--sale">{pct > 0 ? `-${pct}%` : tNL("Aanbieding")}</span> : null}
+          : sale || p.has_sale ? <span className="shop-food-tag shop-food-tag--sale">{pct > 0 ? `-${pct}%` : tNL("Aanbieding")}</span> : null}
       </div>
       <div className="shop-food-label">
         {land && <span className="shop-food-flag">{land}</span>}

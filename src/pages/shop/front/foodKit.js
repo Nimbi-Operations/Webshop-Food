@@ -9,6 +9,9 @@ import { tNL, tNLt } from '../../../i18n/tNL';
 /** Gebruikt het thema iets van de stijl Food? */
 export const usesFood = (layout = {}) => ['header', 'card_style', 'product_page', 'category_header', 'footer'].some((k) => layout?.[k] === 'food');
 
+/** Naam van de keuze op de productpagina. */
+export const keuzeNaam = () => tNL("Inhoud");
+
 // ── Inhoud en prijs per eenheid ──────────────────────────────────────────────
 const UNIT = { g: ['kg', 0.001], gr: ['kg', 0.001], gram: ['kg', 0.001], kg: ['kg', 1], kilo: ['kg', 1], mg: ['kg', 0.000001],
   ml: ['l', 0.001], cl: ['l', 0.01], dl: ['l', 0.1], l: ['l', 1], ltr: ['l', 1], liter: ['l', 1] };

@@ -142,7 +142,7 @@ function cardCss(s) {
 }
 
 function productCss(s) {
-  return `${s} .shop-food-crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8125rem;color:var(--shop-muted);margin:0 0 18px}`
+  return `${s} .shop-food-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.8125rem;color:var(--shop-muted);margin:0 0 18px}`
     + `${s} .shop-food-crumbs a{color:inherit;text-decoration:none}${s} .shop-food-crumbs a:hover{color:var(--shop-text);text-decoration:underline;text-underline-offset:3px}`
     + `${s} .shop-food-pdp{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}`
     + `${s} .shop-food-gallery{position:sticky;top:72px}`
@@ -341,7 +341,8 @@ function sectionCss(s) {
     + `@media (max-width:760px){${s} .shop-food-origins[data-has-image="0"] .shop-food-register{columns:1}}`
     // Categorie als gang: bord met het nummer, de naam groot, schappen als knoppen en filterchips.
     + `${s} .shop-food-cathead{margin:4px 0 clamp(18px,3vw,30px)}`
-    + `${s} .shop-food-crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8125rem;color:var(--shop-muted);margin:0 0 14px}`
+    + `${s} .shop-food-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.8125rem;color:var(--shop-muted);margin:0 0 14px}`
+    + `@media (max-width:700px){${s} .shop-food-cathead{margin:0 0 12px}${s} .shop-food-cathead .shop-food-crumbs{margin-bottom:0}}`
     + `${s} .shop-food-aisle{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px;padding:14px 0 12px;border-top:${RULE};border-bottom:1px solid var(--shop-text)}`
     + `${s} .shop-food-aisle h1{font-size:clamp(2.25rem,5vw,4rem)}`
     + `${s} .shop-food-aisle-no{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;background:var(--shop-text);color:var(--shop-bg);font-weight:700;font-size:.9375rem;font-variant-numeric:tabular-nums}`
@@ -355,11 +356,12 @@ function sectionCss(s) {
     + `${s} .shop-food-chips ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}`
     + `${s} .shop-food-chips button{min-height:38px;padding:0 13px;border:1px solid var(--shop-border);border-radius:999px;background:var(--shop-bg);font:inherit;font-size:.875rem;color:var(--shop-text);cursor:pointer}`
     + `${s} .shop-food-chips button:hover{border-color:var(--shop-text)}${s} .shop-food-chips button[aria-pressed="true"]{background:var(--shop-primary);border-color:var(--shop-primary);color:var(--shop-button-text)}`
-    + `@media (max-width:700px){${s} .shop-food-chipgroup{grid-template-columns:minmax(0,1fr);gap:4px}`
-    + `${s} .shop-food-chips ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * ${PAD});padding:0 ${PAD}}${s} .shop-food-chips ul::-webkit-scrollbar{display:none}`
+    // Telefoon: alle groepen op een regel die schuift, zodat de producten hoger beginnen.
+    + `@media (max-width:700px){${s} .shop-food-chips{display:flex;align-items:center;gap:18px;overflow-x:auto;contain:inline-size;scrollbar-width:none;margin:0 calc(-1 * ${PAD});padding:8px ${PAD}}${s} .shop-food-chips::-webkit-scrollbar{display:none}`
+    + `${s} .shop-food-chipgroup{flex:none;display:flex;gap:8px}${s} .shop-food-chips ul{flex-wrap:nowrap}`
     + `${s} .shop-food-chips button{min-height:44px;white-space:nowrap}}`
     // De filterkolom van het overzicht wijkt voor de chips (alleen waar de gang met chips staat).
-    + `${s}:has(.shop-food-chips) aside:has(> button[aria-expanded]){display:none}`;
+    + `${s}:has(.shop-food-chips) :is(aside:has(> button[aria-expanded]),.shop-lijst-balk>.shop-filter-knop){display:none}`;
 }
 
 // Gedeelde secties (productrij, campagneblok, vragen, nieuwsbrief) in de toon van de stijl Food: koppen in de
