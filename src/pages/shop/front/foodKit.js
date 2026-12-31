@@ -2,7 +2,7 @@
 // "1 l", "2 x 400 g") en de prijs per kilo of liter (Prijzenbesluit: bij levensmiddelen per kilo of liter), de
 // productgegevens die een levensmiddel nodig heeft (Verordening (EU) 1169/2011: ingrediënten met de allergenen
 // benadrukt, bewaren, houdbaarheid, herkomst, voedingswaarde) uit de kenmerken van de feed, en de allergenen in de
-// ingrediëntenlijst vet. Geen API, geen DOM: los te testen (foodKit.test.js).
+// ingrediëntenlijst vet. Geen API, geen DOM: los te testen.
 
 import { tNL, tNLt } from '../../../i18n/tNL';
 

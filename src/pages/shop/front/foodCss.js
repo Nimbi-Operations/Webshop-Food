@@ -6,6 +6,7 @@
 // Webshop > Huisstijl aanpast.
 
 import { usesFood } from './foodKit';
+import { vormWaarden } from './vormCss';
 
 const PAD = 'clamp(16px,3vw,32px)';
 const RULE = '3px double var(--shop-text)';
@@ -141,7 +142,7 @@ function cardCss(s) {
     + `${s} .shop-food-card-title{font-size:1.0625rem}${s} .shop-food-mprice{font-size:1.375rem}}`;
 }
 
-function productCss(s) {
+function productCss(s, nieuw) {
   return `${s} .shop-food-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.8125rem;color:var(--shop-muted);margin:0 0 18px}`
     + `${s} .shop-food-crumbs a{color:inherit;text-decoration:none}${s} .shop-food-crumbs a:hover{color:var(--shop-text);text-decoration:underline;text-underline-offset:3px}`
     + `${s} .shop-food-pdp{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}`
@@ -156,7 +157,7 @@ function productCss(s) {
     + `${s} .shop-food-buy-head{display:grid;gap:10px}`
     + `${s} .shop-food-buy-brand{font-size:.875rem;color:var(--shop-muted);text-decoration:none;justify-self:start}${s} .shop-food-buy-brand:hover{color:var(--shop-text);text-decoration:underline;text-underline-offset:3px}`
     + `${s} .shop-food-buy h1{font-size:clamp(2rem,3.6vw,3.25rem)}`
-    + `${s} .shop-food-buy-lead{margin:0;line-height:1.65;color:var(--shop-muted);max-width:56ch}${s} .shop-food-buy-lead a{color:var(--shop-text)}`
+    + `${s} .shop-food-buy-lead{margin:0;line-height:1.65;color:var(--shop-muted);max-width:56ch}${s} .shop-food-buy-lead a{color:var(--shop-text);text-decoration:underline;text-underline-offset:2px}`
     + `${s} .shop-food-buy-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-top:20px;border-top:1px solid var(--shop-border);font-variant-numeric:tabular-nums}`
     + `${s} .shop-food-price-now .shop-food-mprice{font-size:2.5rem}${s} .shop-food-buy-price s{color:var(--shop-muted)}`
     + `${s} .shop-food-price-meta{flex-basis:100%;font-size:.8125rem;color:var(--shop-muted)}`
@@ -175,7 +176,7 @@ function productCss(s) {
     + `${s} .shop-food-qty button:disabled{color:var(--shop-border);cursor:default}`
     + `${s} .shop-food-qty output{min-width:28px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}`
     + `${s} .shop-food-add{flex:1 1 auto;justify-content:space-between;min-height:50px}`
-    + `${s} .shop-food-add-price{font-variant-numeric:tabular-nums;font-weight:500;opacity:.9}`
+    + (nieuw ? `${s} .shop-food-add-price{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500;opacity:.9}` : `${s} .shop-food-add-price{font-variant-numeric:tabular-nums;font-weight:500;opacity:.9}`)
     + `${s} .shop-food-stock{margin:-8px 0 0;font-size:.875rem;color:var(--shop-text)}${s} .shop-food-stock[data-state="out"]{color:var(--shop-sale)}`
     + `${s} .shop-food-msg{font-size:.875rem}${s} .shop-food-msg a{color:var(--shop-text);font-weight:600}`
     + `${s} .shop-food-secondary{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:-6px}`
@@ -226,14 +227,15 @@ function productCss(s) {
     + `@media (max-width:700px){${s} .shop-food-story{grid-template-columns:minmax(0,1fr);margin-left:calc(-1 * ${PAD});margin-right:calc(-1 * ${PAD})}${s} .shop-food-story-media{aspect-ratio:3/2}`
     + `${s} .shop-food-pair{grid-template-columns:auto 56px minmax(0,1fr);row-gap:4px}${s} .shop-food-pair .shop-food-mprice{grid-column:3}}`
     // Telefoon: de koopregel blijft onderin het scherm (binnen duimbereik) zolang je door de koopkolom scrolt.
-    + `@media (max-width:700px){${s} .shop-food-addrow{position:sticky;bottom:0;z-index:5;background:var(--shop-bg);margin:0 calc(-1 * ${PAD});`
-    + `padding:10px ${PAD} calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--shop-border)}${s} .shop-food-add{min-height:52px}}`
+    + (nieuw ? `@media (max-width:700px){${s} .shop-food-addrow{position:sticky;bottom:0;z-index:5;background:var(--shop-bg);margin:0 calc(-1 * ${PAD});`
+      + `padding:10px ${PAD} calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--shop-border)}${s} .shop-food-add{min-height:52px;padding-inline:14px}}` : `@media (max-width:700px){${s} .shop-food-addrow{position:sticky;bottom:0;z-index:5;background:var(--shop-bg);margin:0 calc(-1 * ${PAD});`
+      + `padding:10px ${PAD} calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--shop-border)}${s} .shop-food-add{min-height:52px}}`)
     + '@media (max-width:860px){'
-    + `${s} .shop-food-pdp,${s} .shop-food-info{grid-template-columns:minmax(0,1fr)}${s} .shop-food-gallery{position:relative}`
+    + (nieuw ? `${s} .shop-food-pdp,${s} .shop-food-info{grid-template-columns:minmax(0,1fr)}${s} .shop-food-gallery{position:relative;top:0}` : `${s} .shop-food-pdp,${s} .shop-food-info{grid-template-columns:minmax(0,1fr)}${s} .shop-food-gallery{position:relative}`)
     + `${s} .shop-food-gallery{margin:0 calc(-1 * ${PAD})}${s} .shop-food-thumbs{padding:0 ${PAD}}${s} .shop-food-gallery-main{aspect-ratio:1/1}}`;
 }
 
-function sectionCss(s) {
+function sectionCss(s, nieuw) {
   const sec = `padding:clamp(36px,6vw,72px) 0;border-top:${RULE}`;
   return `${s} .shop-food-sechead{margin-bottom:clamp(18px,3vw,30px)}${s} .shop-food-sechead h2{font-size:clamp(2rem,4.4vw,3.5rem)}`
     + `${s} .shop-food-sechead p,${s} .shop-food-sectext{margin:10px 0 0;color:var(--shop-muted);line-height:1.6;max-width:56ch}`
@@ -345,6 +347,8 @@ function sectionCss(s) {
     + `@media (max-width:700px){${s} .shop-food-cathead{margin:0 0 12px}${s} .shop-food-cathead .shop-food-crumbs{margin-bottom:0}}`
     + `${s} .shop-food-aisle{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px;padding:14px 0 12px;border-top:${RULE};border-bottom:1px solid var(--shop-text)}`
     + `${s} .shop-food-aisle h1{font-size:clamp(2.25rem,5vw,4rem)}`
+    // Telefoon: nummer en aantal op de eerste regel, de naam eronder. Zo wisselt de regelval niet als het lettertype binnenkomt.
+    + `@media (max-width:700px){${s} .shop-food-aisle h1{order:3;flex:0 0 100%}}`
     + `${s} .shop-food-aisle-no{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;background:var(--shop-text);color:var(--shop-bg);font-weight:700;font-size:.9375rem;font-variant-numeric:tabular-nums}`
     + `${s} .shop-food-shelfnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}${s} .shop-food-shelfnav::-webkit-scrollbar{display:none}`
     + `${s} .shop-food-shelfnav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--shop-border);background:var(--shop-label);color:var(--shop-text);text-decoration:none;font-size:.9375rem}`
@@ -361,12 +365,13 @@ function sectionCss(s) {
     + `${s} .shop-food-chipgroup{flex:none;display:flex;gap:8px}${s} .shop-food-chips ul{flex-wrap:nowrap}`
     + `${s} .shop-food-chips button{min-height:44px;white-space:nowrap}}`
     // De filterkolom van het overzicht wijkt voor de chips (alleen waar de gang met chips staat).
-    + `${s}:has(.shop-food-chips) :is(aside:has(> button[aria-expanded]),.shop-lijst-balk>.shop-filter-knop){display:none}`;
+    // Op een breed scherm staan alle filters al in de rij erboven; op een telefoon en tablet opent de knop ze onder elkaar.
+    + (nieuw ? `@media (min-width:801px){${s}:has(.shop-food-chips) aside:has(> button[aria-expanded]){display:none}}` : `${s}:has(.shop-food-chips) :is(aside:has(> button[aria-expanded]),.shop-lijst-balk>.shop-filter-knop){display:none}`);
 }
 
 // Gedeelde secties (productrij, campagneblok, vragen, nieuwsbrief) in de toon van de stijl Food: koppen in de
 // koppenletter zonder vet, rustiger lijnen. Alleen als de winkel de stijl Food gebruikt.
-function sharedCss(s) {
+function sharedCss(s, nieuw) {
   return `${s} .shop-title{font-weight:400!important;letter-spacing:-.012em}`
     + `${s} h2.shop-title{font-size:clamp(1.75rem,3vw,2.5rem)!important}`
     // Vragen: een plus die een min wordt in plaats van de woorden Lees en Sluit; de link eronder als gewone tekstlink.
@@ -381,14 +386,14 @@ function sharedCss(s) {
     // Productrijen op de productpagina (Vergelijkbare producten, Nieuw binnen) in de vorm van de productkaart.
     + `${s} .shop-food-rows h2{font-family:var(--shop-font-heading);font-weight:400;font-size:clamp(1.5rem,2.4vw,2rem)!important;margin-bottom:14px!important}`
     + `${s} .shop-food-rows section>div{gap:clamp(14px,1.8vw,24px)!important}`
-    + `${s} .shop-wcard{flex:0 0 clamp(150px,17vw,210px)!important;color:var(--shop-text)!important}`
-    + `${s} .shop-wcard-media{border-radius:0!important}`
-    + `${s} .shop-wcard-media img{padding:0!important;object-fit:cover!important;mix-blend-mode:normal!important}`
-    + `${s} .shop-wcard>div[style*="flex-wrap"]{margin-top:10px!important}`
-    + `${s} .shop-wcard>div[style*="flex-wrap"] span{background:none!important;color:var(--shop-muted)!important;padding:0!important;font-weight:500!important;font-size:.75rem!important}`
-    + `${s} .shop-wcard>div[style*="uppercase"]{text-transform:none!important;letter-spacing:0!important;font-size:.8125rem!important;color:var(--shop-muted)!important;margin-top:8px!important}`
-    + `${s} .shop-wcard>div[style*="line-height"]{font-family:var(--shop-font-heading);font-size:1.0625rem!important;line-height:1.2!important}`
-    + `${s} .shop-wcard>div[style*="font-weight: 700"]{font-weight:600!important;font-variant-numeric:tabular-nums}`;
+    + (nieuw ? '' : `${s} .shop-wcard{flex:0 0 clamp(150px,17vw,210px)!important;color:var(--shop-text)!important}`
+      + `${s} .shop-wcard-media{border-radius:0!important}`
+      + `${s} .shop-wcard-media img{padding:0!important;object-fit:cover!important;mix-blend-mode:normal!important}`
+      + `${s} .shop-wcard>div[style*="flex-wrap"]{margin-top:10px!important}`
+      + `${s} .shop-wcard>div[style*="flex-wrap"] span{background:none!important;color:var(--shop-muted)!important;padding:0!important;font-weight:500!important;font-size:.75rem!important}`
+      + `${s} .shop-wcard>div[style*="uppercase"]{text-transform:none!important;letter-spacing:0!important;font-size:.8125rem!important;color:var(--shop-muted)!important;margin-top:8px!important}`
+      + `${s} .shop-wcard>div[style*="line-height"]{font-family:var(--shop-font-heading);font-size:1.0625rem!important;line-height:1.2!important}`
+      + `${s} .shop-wcard>div[style*="font-weight: 700"]{font-weight:600!important;font-variant-numeric:tabular-nums}`);
 }
 
 function layoutCss(s) {
@@ -403,7 +408,7 @@ function layoutCss(s) {
     + `@media (max-width:700px){${s} .shop-food-chips ul[data-wacht="1"],${s} .shop-food-chips li>button{min-height:44px}}`;
 }
 
-function touchCss(s) {
+function touchCss(s, nieuw) {
   // Telefoon: tikdoelen minstens 24 px (liefst 44) en invoer op 16 px, ook voor gedeelde onderdelen zonder eigen klasse
   // (meldlink, sorteeruitleg, prijsalarm, taal- en valutakeuze). Verticale padding op een inline link vergroot het
   // tikvlak zonder dat de regel verschuift.
@@ -412,15 +417,27 @@ function touchCss(s) {
     + `${s} .shop-food-footer-col a,${s} .shop-food-footer-about a,${s} .shop-food-footer-bottom a{display:inline-flex;align-items:center;min-height:32px}`
     + '@media (max-width:800px){'
     + `${s} .shop-food-footer-col a,${s} .shop-food-footer-about a,${s} .shop-food-footer-bottom a{min-height:44px}`
-    + `${s} .shop-food-crumbs a{min-height:44px}`
+    + (nieuw ? `${s} .shop-food-crumbs a,${s} .shop-food-linkbtn{min-height:44px}` : `${s} .shop-food-crumbs a{min-height:44px}`)
     + `${s} div[role="region"] > a,${s} a[href]:not([class]){padding-top:5px!important;padding-bottom:5px!important}`
     + `${s} div[role="region"] > button{min-width:40px;min-height:40px}`
-    + `${s} button:not([class]){min-height:32px}`
+    + (nieuw ? `${s} button:not([class]){min-height:44px}` : `${s} button:not([class]){min-height:32px}`)
     + `${s} input:not([type=checkbox]):not([type=radio]):not([type=range]),${s} select,${s} textarea{font-size:16px!important}}`;
 }
 
 /** Alle CSS van de stijl Food, of niets als het thema er niets van gebruikt. */
-export function foodThemeCss(scope, layout) {
+export function foodThemeCss(scope, layout, nieuw = false) {
   if (!usesFood(layout)) return '';
-  return chromeCss(scope) + cardCss(scope) + productCss(scope) + sectionCss(scope) + sharedCss(scope) + touchCss(scope) + layoutCss(scope);
+  return chromeCss(scope) + cardCss(scope) + productCss(scope, nieuw) + sectionCss(scope, nieuw) + sharedCss(scope, nieuw) + touchCss(scope, nieuw) + layoutCss(scope);
 }
+
+// Binnenpagina's en rijen in de stijl Food (waarden voor front/vormCss.js): krantenkop met dubbele lijn, en het
+// overzicht als kassabon met een gekartelde onderrand en puntjes tussen naam en bedrag.
+export const foodVorm = (s) => vormWaarden(s, {
+  rand: PAD,
+  'kop-letter': 0.5, kop: 'clamp(40px,6vw,86px)', 'kop-dik': 400, 'kop-spatie': '-.025em', 'kop-regel': 0.98, kop2: 'clamp(24px,2.3vw,32px)', 'kop2-dik': 400, 'kop2-spatie': '-.012em',
+  'vlak-rand': 0, 'vlak-boven': RULE, 'vlak-pad': '22px 0 8px', bon: 'color-mix(in srgb,var(--shop-bg) 30%,#fff)', 'bon-hoek': 0, 'bon-pad': 'clamp(22px,2.4vw,32px)', veld: 'color-mix(in srgb,var(--shop-bg) 30%,#fff)', 'veld-hoog': '50px', 'knop-hoog': '52px',
+  'foto-hoek': 0, 'foto-lucht': 0, 'foto-pas': 'cover', 'foto-meng': 'normal', 'merk-bg': 'transparent', 'merk-tekst': 'var(--shop-primary)', 'merk-rand': 0, mand: '100px',
+})
+  + `${s} .shop-kop{border-bottom:${RULE};padding-bottom:.22em}${s} .shop-bon{padding-bottom:calc(var(--v-bon-pad) + 12px);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}`
+  + `${s} .shop-bonregel:not(.shop-bontotaal)>span:first-child{flex:1;display:flex;align-items:baseline;gap:8px}${s} .shop-bonregel:not(.shop-bontotaal)>span:first-child::after{content:"";flex:1;min-width:12px;border-bottom:2px dotted color-mix(in srgb,var(--shop-text) 40%,transparent)}`
+  + `${s} .shop-bonregel.shop-bontotaal,${s} .shop-wcard-naam{font-family:var(--shop-font-heading);font-weight:400}${s} .shop-bonregel.shop-bontotaal{font-size:25px}${s} .shop-wcard-naam{font-size:17px;line-height:1.2}${s} .shop-badge{padding:0}`;

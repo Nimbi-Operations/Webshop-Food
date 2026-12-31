@@ -18,7 +18,7 @@ import { CmsBlocks } from './CmsViews';
 import { ProIcon } from './ProIcons';
 import { shortText, shownAttributes, attrLabel, attrValue } from './ProProduct';
 import { merchantHidden } from '../merchantVisibility';
-import { tShop } from './shopTexts';
+import { tShop, winkelWoord } from './shopTexts';
 import { deliveryText as estimateText } from '../levering';
 import { productAlt } from '../legal/a11y';
 import { ReportLink } from '../legal/LegalPages';
@@ -235,7 +235,7 @@ export function FoodProductView(props) {
               <button type="button" aria-label={tNL("Eén meer")} disabled={qty >= maxQty} onClick={() => setQty(Math.min(maxQty, qty + 1))}>+</button>
             </div>
             <button type="button" className="shop-food-btn shop-food-add" onClick={add}>
-              {tNL("In mandje")}{price != null && <span className="shop-food-add-price">{fmt(Number(price) * qty)}</span>}
+              {winkelWoord("In mandje")}{price != null && <span className="shop-food-add-price">{fmt(Number(price) * qty)}</span>}
             </button>
           </div>
           <p className="shop-food-stock" data-state={variant && !variant.in_stock ? 'out' : 'in'}>{stockText}{estimate ? <><span aria-hidden="true">. </span>{estimate}</> : null}</p>

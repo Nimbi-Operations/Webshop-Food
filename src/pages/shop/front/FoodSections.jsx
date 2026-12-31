@@ -11,7 +11,7 @@
 // filterchips op herkomst, dieet en maker. Tekst van de winkelier als tekst (React escapet), links via ThemeLink,
 // beelden alleen https of /api/files (safeImg).
 
-import React, { useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { useContext, useEffect, useId, useMemo, useState } from 'react';
 import { tNL, tNLt } from '../../../i18n/tNL';
 import { ThemeLink } from './ShopChrome';
 import { safeImg, linkHref, nodeSlug } from './themeKit';
@@ -19,9 +19,12 @@ import { useLoad, useAutoImage, useTopCategories, useSourceProducts, sourceLink 
 import { ShopLook } from './proKit';
 import { originList, productCount, seasonMonths, MONTHS, makersOf, listOf, firstOrderable, sizedSrc, srcSetOf } from './foodKit';
 import { FoodProductGrid, MarketPrice } from './FoodCards';
-import { tShop } from './shopTexts';
+import { tShop, winkelWoord } from './shopTexts';
 import { productPath } from '../productPath';
 import { ProIcon } from './ProIcons';
+import { useSchuifFocus } from '../legal/a11y';
+import { nieuw } from './vorm'; // vorige of nieuwe vorm van de winkel
+import { Vanaf } from './geld';
 
 const enc = encodeURIComponent;
 const merkLink = (name) => ({ type: 'url', value: `/producten?merk=${enc(name)}` });
@@ -97,7 +100,7 @@ export function FoodRecipe({ api, s, root, go }) {
           {img && <div className="shop-food-recipe-media"><img src={sizedSrc(img, 960)} srcSet={srcSetOf(img)} sizes="(max-width: 860px) 100vw, 55vw" alt={s.image_alt || ''} width="1200" height="900" loading="eager" fetchpriority="high" /></div>}
           <div className="shop-food-recipe-text">
             {s.dish && <h3 className="shop-food-display shop-food-recipe-dish">{s.dish}</h3>}
-            {(s.time || s.serves) && <p className="shop-food-recipe-meta">{[s.time, s.serves].filter(Boolean).join(', ')}</p>}
+            {(s.time || s.serves) && <p className="shop-food-recipe-meta">{[s.time, ...(nieuw() ? [s.time && s.serves ? s.serves.charAt(0).toLowerCase() + s.serves.slice(1) : s.serves] : [s.serves])].filter(Boolean).join(', ')}</p>}
             {s.text && <p className="shop-food-recipe-lead">{s.text}</p>}
             {items.length > 0 && (
               <div className="shop-food-shopping">
@@ -113,7 +116,7 @@ export function FoodRecipe({ api, s, root, go }) {
                           <span>{it.label}</span>
                           {p && <a href={`${root}${productPath(p)}`} onClick={(e) => { e.preventDefault(); go(productPath(p)); }}>{p.title}{p.brand ? `, ${p.brand}` : ''}</a>}
                         </label>
-                        {p && <span className="shop-food-shopping-price">{money(p.price)}</span>}
+                        {p && <span className="shop-food-shopping-price"><Vanaf p={p} />{money(p.price)}</span>}
                       </li>
                     );
                   })}
@@ -139,14 +142,14 @@ export function FoodCalendar({ s, now = new Date() }) {
   const months = seasonMonths(s.months);
   const names = MONTHS();
   const cur = now.getMonth();
-  const row = useRef(null);
+  const row = useSchuifFocus();
   const id = useId();
   // Telefoon: de rij begint bij deze maand.
   useEffect(() => {
     const el = row.current;
     const li = el?.children?.[cur];
     if (el && li && el.scrollWidth > el.clientWidth + 4) el.scrollLeft = li.offsetLeft - el.children[0].offsetLeft;
-  }, [cur]);
+  }, [cur, row]);
   return (
     <section className="shop-food-calendar" aria-labelledby={id}>
       <div className="shop-food-wrap">
@@ -154,7 +157,7 @@ export function FoodCalendar({ s, now = new Date() }) {
           <h2 id={id} className="shop-food-display">{s.title || tNL("Seizoenskalender")}</h2>
           {s.text && <p>{s.text}</p>}
         </div>
-        <ol ref={row} className="shop-food-months">
+        <ol ref={row} className="shop-food-months" aria-labelledby={id}>
           {months.map((m, i) => (
             <li key={names[i]} aria-current={i === cur ? 'date' : undefined}>
               <span className="shop-food-month">{names[i]}</span>
@@ -257,7 +260,7 @@ function PackageRow({ api, c, root, go }) {
         {inhoud.length > 0 && <ul className="shop-food-package-list">{inhoud.slice(0, 8).map((x) => <li key={x}>{x}</li>)}</ul>}
         <div className="shop-food-package-buy">
           <MarketPrice text={money(c.price)} />
-          <AddAllButton api={api} cards={[c]} label={tNL("In mandje")} root={root} go={go} showTotal={false} />
+          <AddAllButton api={api} cards={[c]} label={winkelWoord("In mandje")} root={root} go={go} showTotal={false} />
         </div>
       </div>
     </li>
